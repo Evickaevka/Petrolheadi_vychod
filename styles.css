@@ -12,6 +12,23 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light;
+  --ink: #171816;
+  --muted: #74756f;
+  --paper: #f7f7f4;
+  --white: #ffffff;
+  --charcoal: #555555;
+  --olive: #657160;
+  --line: #deded8;
+  --display-font: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -32,6 +49,14 @@ a {
   position: relative;
   z-index: 2;
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+
+.button {
+  min-height: 50px;
+  display: inline-flex;
   min-height: 5rem;
   align-items: center;
   gap: 1.3rem;
@@ -278,6 +303,48 @@ a {
   font-size: 0.95rem;
 }
 
+.visual-label {
+  position: absolute;
+  z-index: 2;
+  top: 43%;
+  left: 1.25rem;
+  color: var(--white);
+  font-family: var(--display-font);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.visual-community {
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(255, 255, 255, 0.15) 0 1px, transparent 2px),
+    #555b50;
+  background-size: 14px 14px, auto;
+}
+
+.visual-community::before,
+.visual-community::after {
+  position: absolute;
+  width: 10.5rem;
+  height: 10.5rem;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+}
+
+.visual-community::after {
+  width: 13.5rem;
+  height: 13.5rem;
+}
+
+.community-mark {
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  font-family: var(--display-font);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 0.88;
 .event-photo {
   width: 100%;
   min-height: 8rem;
