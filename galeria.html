@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Fotogaléria komunity Petrolheadi Východ – autá, zrazy, súťaže a charitatívne akcie.">
+  <link rel="icon" type="image/png" href="img/Logo.png">
+  <title>Fotogaléria | Petrolheadi</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="gallery-body">
+  <header class="site-header">
+    <a class="brand-mark" href="index.html#domov" aria-label="Petrolheadi – domov">
+      <img src="img/Logo.png" alt="Logo komunity Petrolheadi Východ">
+    </a>
+    <a class="wordmark" href="index.html#domov">PETROLHEADI</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Hlavná navigácia">
+      <a href="o-nas.html">O nás</a>
+      <a href="akcie.html#akcie">Kalendár akcií</a>
+      <a href="registracia.html">Registrácia</a>
+      <a href="charita.html">Charita</a>
+      <a href="merch.html">Merch</a>
+      <a href="#fotogaleria" aria-current="page">Galéria</a>
+      <a href="kontakty.html">Kontakty</a>
+    </nav>
+  </header>
+
+  <main class="gallery-page" id="fotogaleria">
+    <section class="gallery-hero" aria-labelledby="gallery-title">
+      <h1 id="gallery-title">Fotogaléria</h1>
+      <div class="gallery-filters" role="group" aria-label="Filtrovať fotografie">
+        <button class="gallery-filter" type="button" data-filter="all" aria-pressed="true">Všetky</button>
+        <button class="gallery-filter" type="button" data-filter="zraz" aria-pressed="false">Zraz</button>
+        <button class="gallery-filter" type="button" data-filter="sutaz" aria-pressed="false">Súťaž</button>
+        <button class="gallery-filter" type="button" data-filter="auta" aria-pressed="false">Autá</button>
+        <button class="gallery-filter" type="button" data-filter="charita" aria-pressed="false">Charita</button>
+      </div>
+    </section>
+    <section class="gallery-grid" aria-label="Fotografie Petrolheadi Východ">
+      <figure class="gallery-card" data-category="zraz">
+        <img src="img/Z1.jpg" alt="Žena pózuje pri upravenom bielom aute na zraze v Domaši Dobrej" loading="lazy">
+      </figure>
+      <figure class="gallery-card" data-category="zraz">
+        <img src="img/Z2.jpg" alt="Nápis CAR MEET nad upraveným vozidlom na nočnom stretnutí" loading="lazy">
+      </figure>
+      <figure class="gallery-card gallery-card--cars" data-category="auta">
+        <img src="img/1.jpg" alt="Biele upravené Mitsubishi na jesennej ceste" loading="lazy">
+      </figure>
+      <figure class="gallery-card gallery-card--cars" data-category="auta">
+        <img src="img/2.jpg" alt="Modré športové Toyota v teréne na podujatí" loading="lazy">
+      </figure>
+      <figure class="gallery-card gallery-card--cars" data-category="auta">
+        <img src="img/3.jpg" alt="Čierne upravené kupé na slnečnom zraze" loading="lazy">
+      </figure>
+      <figure class="gallery-card gallery-card--cars" data-category="auta">
+        <img src="img/4.jpg" alt="Biele Honda Civic na zelenom ihrisku počas automobilovej akcie" loading="lazy">
+      </figure>
+      <figure class="gallery-card gallery-card--cars" data-category="auta">
+        <img src="img/5.jpg" alt="Upravené červené kupé na tráve počas zrazu" loading="lazy">
+      </figure>
+      <figure class="gallery-card" data-category="sutaz">
+        <img src="img/S1.jpg" alt="Súťažný plagát GIVEAWAY na výhru trička a fotografický obsah" loading="lazy">
+      </figure>
+      <figure class="gallery-card" data-category="charita">
+        <img src="img/CH1.jpg" alt="Charitatívny plagát akcie Pomôžte Nikolovi a Slávkovi na úhradu ich účtu" loading="lazy">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="calendar-footer">
+    <a href="https://www.instagram.com/petrolheadi_vychod/" target="_blank" rel="noreferrer">IG: @petrolheadi_vychod</a>
+    <a href="mailto:petrolheadivychod@gmail.com">Email: petrolheadivychod@gmail.com</a>
+    <a href="tel:+421950464618">Tel. č.: 0950 464 618</a>
+  </footer>
+</body>
+</html>

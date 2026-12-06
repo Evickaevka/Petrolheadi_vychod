@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --ink: #101010;
-  --paper: #fff;
-  --muted-paper: #f0f0f0;
-  --yellow: #ffe326;
-  --red: #ef263c;
+  --paper: #f8f7f2;
+  --muted-paper: #ebe9e2;
+  --yellow: #f5d529;
+  --red: #e52d42;
   --font: Arial, Helvetica, sans-serif;
 }
 
@@ -28,23 +28,6 @@ a {
   color: inherit;
 }
 
-.bolt-strip {
-  display: flex;
-  height: 2rem;
-  overflow: hidden;
-  background: var(--yellow);
-}
-
-.bolt-strip span {
-  display: grid;
-  flex: 1 0 3.5rem;
-  place-items: center;
-  border-right: 0.3rem solid var(--ink);
-  color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 900;
-}
-
 .site-header {
   position: relative;
   z-index: 2;
@@ -59,22 +42,27 @@ a {
 
 .brand-mark {
   display: grid;
-  width: 3.1rem;
+  width: 5.5rem;
   aspect-ratio: 1;
   flex: 0 0 auto;
   place-items: center;
-  border: 2px solid var(--paper);
+  overflow: hidden;
   border-radius: 50%;
-  color: var(--yellow);
-  font-size: 0.85rem;
-  font-weight: 900;
+  background: transparent;
   text-decoration: none;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .wordmark,
 .footer-brand {
   color: var(--paper);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-decoration: none;
@@ -88,11 +76,10 @@ a {
   margin-left: auto;
 }
 
-.primary-nav a,
-.primary-nav .nav-unavailable {
+.primary-nav a {
   padding: 0.45rem 0;
   color: var(--paper);
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -101,13 +88,12 @@ a {
   text-decoration: none;
 }
 
-.primary-nav .nav-unavailable {
-  color: #888;
-  cursor: not-allowed;
-}
-
 .primary-nav a:hover,
 .primary-nav a:focus-visible {
+  color: var(--yellow);
+}
+
+.primary-nav a[aria-current="page"] {
   color: var(--yellow);
 }
 
@@ -122,17 +108,28 @@ a {
   grid-template-columns: 1.1fr 0.9fr;
   overflow: hidden;
   color: var(--paper);
-  background: #222;
+  background-color: #222;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)),
+    url("img/NSX.jpg");
+  background-position: center;
+  background-size: cover;
 }
 
 .intro-photo {
+  position: relative;
   min-height: 27rem;
-  background-image:
-    linear-gradient(90deg, transparent 70%, rgba(12, 12, 12, 0.8)),
-    url("img/fotogal%C3%A9ria.png");
-  background-repeat: no-repeat;
-  background-position: center, center 12%;
-  background-size: cover, 320% auto;
+}
+
+.intro-illustration {
+  position: absolute;
+  bottom: clamp(1.2rem, 4vw, 2.4rem);
+  left: clamp(1.25rem, 3vw, 3rem);
+  width: clamp(6.5rem, 15vw, 12rem);
+  height: auto;
+  color: var(--yellow);
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 .intro-copy {
@@ -143,7 +140,7 @@ a {
 
 .eyebrow {
   margin: 0 0 0.6rem;
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 900;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -163,19 +160,16 @@ a {
   text-transform: uppercase;
 }
 
-.intro-badge {
-  position: absolute;
-  top: 1.2rem;
-  left: 50%;
-  padding: 0.35rem 0.8rem;
-  border: 2px solid var(--paper);
-  color: var(--paper);
-  font-size: 0.9rem;
-  font-weight: 900;
-  letter-spacing: 0.18em;
-  line-height: 1.05;
-  text-align: center;
-  transform: translateX(-50%);
+.about-copy > p:not(.eyebrow) {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .button {
@@ -185,7 +179,7 @@ a {
   justify-content: center;
   gap: 1rem;
   padding: 0.65rem 1rem;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 900;
   text-decoration: none;
   text-transform: uppercase;
@@ -263,7 +257,7 @@ a {
   align-items: flex-start;
   gap: 0.5rem;
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 1.05rem;
 }
 
 .fact-icon {
@@ -281,38 +275,29 @@ a {
 .event-facts small {
   margin-top: 0.1rem;
   color: #555;
+  font-size: 0.95rem;
 }
 
 .event-photo {
   width: 100%;
   min-height: 8rem;
   border: 0.3rem solid #ddd;
-  background-image: url("img/fotogal%C3%A9ria.png");
+  background-image: url("img/Favorit.jpg");
   background-repeat: no-repeat;
-  background-position: center 13%;
-  background-size: 320% auto;
+  background-position: center 35%;
+  background-size: cover;
 }
 
 .meet-promo {
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
   padding: clamp(2rem, 5vw, 4rem) max(1.5rem, calc((100% - 1020px) / 2));
   color: var(--paper);
-  background: #090909;
-}
-
-.meet-backdrop {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
+  background-color: #090909;
   background-image:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.2) 48%, rgba(0, 0, 0, 0.8)),
-    url("img/fotogal%C3%A9ria.png");
-  background-repeat: no-repeat;
-  background-position: center, center 15%;
-  background-size: cover, 240% auto;
-  opacity: 0.72;
+    linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+    url("img/pet.jpg");
+  background-position: center;
+  background-size: cover;
 }
 
 .meet-content {
@@ -325,7 +310,7 @@ a {
   margin: 0 auto 0.2rem;
   padding: 0.1rem 0.5rem;
   border: 1px solid currentColor;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 900;
   letter-spacing: 0.24em;
 }
@@ -349,7 +334,7 @@ a {
   justify-content: center;
   gap: clamp(1rem, 4vw, 3rem);
   margin: 1rem 0 2rem;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -383,13 +368,13 @@ a {
 .meet-charity > p:not(.eyebrow) {
   max-width: 34rem;
   margin: 0 0 0.7rem;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .meet-charity a {
   display: inline-block;
   color: var(--paper);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2rem;
 }
@@ -437,12 +422,12 @@ a {
 
 .charity-result p {
   margin: 0 0 0.25rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .charity-result strong {
-  font-size: 0.82rem;
+  font-size: 0.95rem;
 }
 
 .site-footer {
@@ -454,11 +439,11 @@ a {
   padding: 1rem max(4vw, calc((100vw - 1200px) / 2));
   color: var(--paper);
   background: var(--ink);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
 }
 
 .footer-brand {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 .site-footer a:not(.footer-brand) {
@@ -471,6 +456,871 @@ a {
   color: var(--yellow);
 }
 
+.contact-page {
+  min-height: calc(100vh - 9.3rem);
+  background: var(--muted-paper);
+}
+
+.contact-hero {
+  display: flex;
+  min-height: clamp(13rem, 34vw, 22rem);
+  align-items: flex-end;
+  padding: clamp(1.5rem, 5vw, 3rem) max(1.5rem, calc((100% - 1120px) / 2));
+  color: var(--paper);
+  background-color: #222;
+}
+
+.contact-heading {
+  max-width: 42rem;
+}
+
+.contact-heading .eyebrow {
+  color: var(--yellow);
+}
+
+.contact-heading h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.contact-heading p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-details {
+  width: min(1170px, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) 1.5rem;
+}
+
+.contact-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.5rem;
+  border-top: 4px solid var(--yellow);
+  background: var(--paper);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  box-shadow: 0 0.5rem 1.5rem rgba(16, 16, 16, 0.12);
+  transform: translateY(-2px);
+}
+
+.contact-card span {
+  color: #555;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-card strong {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+}
+
+.gallery-body {
+  background: #373737;
+}
+
+.gallery-body .site-header {
+  min-height: 3.5rem;
+  gap: 0.8rem;
+  padding: 0.35rem max(1.25rem, calc((100vw - 1200px) / 2));
+}
+
+.gallery-body .brand-mark {
+  width: 3.2rem;
+}
+
+.gallery-page {
+  min-height: calc(100vh - 5.5rem);
+  color: var(--paper);
+  background: #373737;
+}
+
+.gallery-hero {
+  display: flex;
+  min-height: clamp(13rem, 34vw, 24rem);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.2rem max(1.25rem, calc((100% - 1120px) / 2));
+  background-color: #222;
+  background-image:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.05) 75%),
+    url("img/NSX.jpg");
+  background-position: center 42%;
+  background-size: cover;
+}
+
+.gallery-hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gallery-filter {
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  color: var(--paper);
+  background: rgba(16, 16, 16, 0.78);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gallery-filter:hover,
+.gallery-filter:focus-visible,
+.gallery-filter[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.gallery-grid {
+  display: grid;
+  width: min(1120px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.gallery-card {
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border: 0.25rem solid #d6d6d6;
+  background: #242424;
+}
+
+.gallery-card[hidden] {
+  display: none;
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.calendar-page-body {
+  min-height: 100vh;
+  background: #373737;
+}
+
+.registration-page-body {
+  color: var(--paper);
+  background: #373737;
+}
+
+.registration-main {
+  min-height: calc(100vh - 7rem);
+  background: #373737;
+}
+
+.merch-page-body {
+  min-height: 100vh;
+  background: #373737;
+}
+
+.merch-page {
+  min-height: calc(100vh - 7rem);
+  background: #373737;
+}
+
+.merch-hero {
+  display: flex;
+  min-height: clamp(10rem, 26vw, 18rem);
+  align-items: flex-end;
+  color: var(--paper);
+  background-color: #222;
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.2)),
+    url("img/NSX.jpg");
+  background-position: center 44%;
+  background-size: cover;
+}
+
+.merch-hero-copy {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem) 1.25rem;
+}
+
+.merch-hero .eyebrow {
+  color: var(--yellow);
+}
+
+.merch-hero h1 {
+  max-width: 16ch;
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.merch-hero-copy > p:last-child {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.registration-hero {
+  min-height: clamp(9rem, 24vw, 15rem);
+  display: flex;
+  align-items: flex-end;
+  color: var(--paper);
+  background-color: #222;
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.15)),
+    url("img/NSX.jpg");
+  background-position: center 42%;
+  background-size: cover;
+}
+
+.registration-hero-copy {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+.registration-hero .eyebrow {
+  margin-bottom: 0.3rem;
+  color: var(--yellow);
+}
+
+.registration-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.registration-form {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.merch-shop {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.merch-section-heading {
+  margin-bottom: 1rem;
+  color: var(--paper);
+}
+
+.merch-section-heading h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.merch-section-heading > p:last-child {
+  margin: 0;
+}
+
+.merch-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.merch-product {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem;
+  border-top: 4px solid var(--red);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.merch-product-art {
+  display: grid;
+  width: 100%;
+  min-height: 11rem;
+  place-items: center;
+  color: var(--yellow);
+  background: var(--ink);
+}
+
+.merch-product-art img {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+}
+
+.merch-product-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.merch-product-description {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.merch-order-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.merch-order-link:hover,
+.merch-order-link:focus-visible {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.registration-section {
+  min-width: 0;
+  margin: 0 0 0.85rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 0;
+  color: var(--paper);
+  background: #777;
+}
+
+.registration-section legend {
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.registration-section legend span {
+  display: inline-grid;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  margin-right: 0.3rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--red);
+}
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  padding-top: 0.6rem;
+}
+
+.registration-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.registration-label,
+.photo-upload-label {
+  display: block;
+}
+
+.registration-required {
+  color: #ff263c;
+  font-size: 1.2em;
+  font-weight: 900;
+}
+
+.registration-field-wide {
+  grid-column: 1 / -1;
+}
+
+.registration-field input,
+.registration-field select,
+.registration-field textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #bbb;
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  font-weight: 400;
+}
+
+.registration-field textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.registration-photo-note,
+.registration-submit-note {
+  margin: 0.5rem 0 0.9rem;
+  font-size: 0.82rem;
+}
+
+.registration-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.photo-upload {
+  display: flex;
+  min-width: 0;
+  min-height: 5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  color: var(--ink);
+  background: #eee;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.photo-upload input {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.72rem;
+}
+
+.registration-submit-note {
+  margin: 0.75rem 0;
+}
+
+.registration-submit {
+  display: block;
+  width: min(20rem, 100%);
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  border: 0;
+  color: var(--paper);
+  background: var(--red);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.registration-submit:hover,
+.registration-submit:focus-visible {
+  background: #c9182b;
+}
+
+.registration-status {
+  margin: 0.75rem 0 0;
+  color: var(--yellow);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.registration-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid #47b878;
+  color: var(--paper);
+  background: #174c32;
+}
+
+.registration-dialog.is-error {
+  border-color: var(--red);
+  background: #5a1820;
+}
+
+.registration-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.registration-dialog-content {
+  padding: 2rem;
+}
+
+.registration-dialog-content h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+.registration-dialog-eyebrow {
+  color: #8de0ad;
+}
+
+.registration-dialog.is-error .registration-dialog-eyebrow {
+  color: #ff9aa6;
+}
+
+.registration-dialog-content > p:not(.eyebrow) {
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+.registration-dialog-content form {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.registration-dialog-content .registration-submit {
+  width: auto;
+  margin: 0;
+  background: #23834d;
+}
+
+.registration-dialog-content .registration-submit:hover,
+.registration-dialog-content .registration-submit:focus-visible {
+  background: #17653a;
+}
+
+.registration-dialog.is-error .registration-submit {
+  background: var(--red);
+}
+
+.registration-dialog.is-error .registration-submit:hover,
+.registration-dialog.is-error .registration-submit:focus-visible {
+  background: #c9182b;
+}
+
+.calendar-page-body .primary-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.calendar-page-body .primary-nav a[aria-current="page"] {
+  color: var(--yellow);
+}
+
+.calendar-hero {
+  min-height: clamp(8rem, 25vw, 19rem);
+  color: var(--paper);
+  background-color: #222;
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.12)),
+    url("img/NSX.jpg");
+  background-position: center 42%;
+  background-size: cover;
+}
+
+.calendar-hero-copy {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem) max(1.25rem, calc((100% - 1120px) / 2));
+}
+
+
+.calendar-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.charity-page-body {
+  min-height: 100vh;
+  background: #373737;
+}
+
+.charity-page {
+  min-height: calc(100vh - 7rem);
+  color: var(--paper);
+  background: #373737;
+}
+
+.charity-page-content {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.charity-upcoming {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  background: #4a4a4a;
+}
+
+.charity-upcoming > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 17rem;
+  object-fit: cover;
+}
+
+.charity-upcoming-copy > .eyebrow,
+.charity-history .eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--red);
+}
+
+.charity-upcoming-copy h2,
+.charity-history h2 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.charity-upcoming-copy > p:not(.eyebrow),
+.charity-history > div > p:not(.eyebrow) {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.charity-event-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.charity-event-facts div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.5rem;
+}
+
+.charity-event-facts dt {
+  color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.charity-event-facts dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.charity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.charity-history {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.charity-history-result {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--muted-paper);
+}
+
+.charity-history-result > span {
+  color: var(--red);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.charity-history-result p {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.charity-history-result strong {
+  font-size: 1.25rem;
+}
+
+.calendar-events {
+  display: grid;
+  width: min(1200px, 100%);
+  gap: 0.65rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 1.5rem;
+  background: #373737;
+}
+
+.calendar-event {
+  display: grid;
+  grid-template-columns: 3.2rem 7rem minmax(6rem, 0.8fr) minmax(10rem, 1.1fr) minmax(12rem, 1.4fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 6.5rem;
+  padding: 0.8rem;
+  border-left: 0.25rem solid var(--yellow);
+  color: var(--paper);
+  background: #4a4a4a;
+}
+
+.calendar-event--special {
+  border-left-color: var(--red);
+  background: #51262c;
+}
+
+.calendar-event--special .calendar-date {
+  color: var(--paper);
+  background: #b31529;
+}
+
+.calendar-event--special h2 {
+  color: #ff9aa4;
+}
+
+.calendar-date {
+  display: grid;
+  min-height: 3.6rem;
+  align-content: center;
+  padding: 0.25rem;
+  color: var(--ink);
+  background: var(--yellow);
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border: 0.25rem solid #d6d6d6;
+  background: #fff;
+}
+
+.calendar-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.calendar-event h2 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.calendar-event-details {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.calendar-event-details p {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.calendar-location {
+  white-space: nowrap;
+}
+
+.calendar-charity-link {
+  display: inline-block;
+  color: var(--yellow);
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15rem;
+  overflow-wrap: anywhere;
+}
+
+.event-icon {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.calendar-event .event-icon {
+  color: var(--yellow);
+}
+
+.calendar-event.calendar-event--special .event-icon {
+  color: #ff9aa4;
+}
+
+.calendar-footer {
+  display: flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem max(1.25rem, calc((100% - 1120px) / 2));
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 0.72rem;
+}
+
+.calendar-footer a {
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.calendar-footer a:hover,
+.calendar-footer a:focus-visible {
+  color: var(--yellow);
+}
+
 @media (max-width: 850px) {
   .site-header {
     gap: 0.8rem;
@@ -479,45 +1329,87 @@ a {
   }
 
   .wordmark {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   .primary-nav {
     gap: 0.75rem;
   }
 
-  .primary-nav a,
-  .primary-nav .nav-unavailable {
-    font-size: 0.65rem;
+  .primary-nav a {
+    font-size: 0.82rem;
   }
 
   .upcoming {
     grid-template-columns: 0.8fr 1.2fr;
   }
 
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charity-upcoming,
+  .charity-history {
+    grid-template-columns: 1fr;
+  }
+
+  .charity-upcoming > img {
+    height: min(45vw, 22rem);
+    min-height: 12rem;
+  }
+
   .event-photo {
     display: none;
+  }
+
+  .calendar-event {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-areas:
+      "date title"
+      "photo time"
+      "photo info";
+    align-items: start;
+    gap: 0.5rem 0.75rem;
+    min-height: 0;
+    padding: 0.7rem;
+  }
+
+  .calendar-date {
+    grid-area: date;
+    min-height: 3rem;
+  }
+
+  .calendar-photo {
+    grid-area: photo;
+    align-self: stretch;
+    min-height: 6.5rem;
+    aspect-ratio: auto;
+  }
+
+  .calendar-event h2 {
+    grid-area: title;
+    font-size: 1.15rem;
+  }
+
+  .calendar-event-time {
+    grid-area: time;
+  }
+
+  .calendar-event-info {
+    grid-area: info;
   }
 }
 
 @media (max-width: 620px) {
-  .bolt-strip {
-    height: 1.4rem;
-  }
-
-  .bolt-strip span {
-    flex-basis: 2.5rem;
-    font-size: 1rem;
-  }
-
   .site-header {
     min-height: 4.1rem;
     flex-wrap: wrap;
     padding: 0.55rem 1rem;
   }
 
+
   .brand-mark {
-    width: 2.6rem;
+    width: 3.3rem;
   }
 
   .wordmark {
@@ -526,6 +1418,7 @@ a {
 
   .menu-toggle {
     display: inline-flex;
+    min-height: 2.75rem;
     align-items: center;
     gap: 0.6rem;
     padding: 0.5rem 0;
@@ -533,7 +1426,7 @@ a {
     color: var(--paper);
     background: transparent;
     font: inherit;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     font-weight: 800;
     text-transform: uppercase;
     cursor: pointer;
@@ -565,11 +1458,10 @@ a {
     display: flex;
   }
 
-  .primary-nav a,
-  .primary-nav .nav-unavailable {
-    padding: 0.7rem 0;
+  .primary-nav a {
+    padding: 0.75rem 0;
     border-top: 1px solid #383838;
-    font-size: 0.75rem;
+    font-size: 0.95rem;
   }
 
   .intro {
@@ -579,11 +1471,6 @@ a {
 
   .intro-photo {
     min-height: 14rem;
-    background-image:
-      linear-gradient(0deg, rgba(12, 12, 12, 0.5), transparent 55%),
-      url("img/fotogal%C3%A9ria.png");
-    background-position: center, center 11%;
-    background-size: cover, 320% auto;
   }
 
   .intro-copy {
@@ -592,14 +1479,6 @@ a {
 
   .intro-copy h1 {
     font-size: clamp(2.4rem, 12vw, 3.6rem);
-  }
-
-  .intro-badge {
-    top: 1rem;
-    left: auto;
-    right: 1rem;
-    font-size: 0.75rem;
-    transform: none;
   }
 
   .section-wrap {
@@ -639,7 +1518,7 @@ a {
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
     margin-bottom: 1.2rem;
-    font-size: 0.75rem;
+    font-size: 0.88rem;
   }
 
   .meet-lower {
@@ -672,6 +1551,125 @@ a {
     gap: 0.5rem;
     padding: 1.2rem 1.25rem;
   }
+
+  .charity-page-content {
+    padding: 0.75rem;
+  }
+
+  .charity-upcoming,
+  .charity-history {
+    padding: 1rem;
+  }
+
+  .charity-event-facts div {
+    grid-template-columns: 6rem 1fr;
+    gap: 0.3rem;
+  }
+
+  .charity-actions .button {
+    width: 100%;
+  }
+
+  .registration-fields,
+  .registration-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .merch-products {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-field-wide {
+    grid-column: auto;
+  }
+
+  .gallery-grid {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .gallery-card {
+    border-width: 0.15rem;
+  }
+
+  .calendar-hero {
+    min-height: 6rem;
+  }
+
+  .calendar-hero-copy {
+    padding: 0.7rem 1.25rem;
+  }
+
+  .calendar-hero h1 {
+    font-size: clamp(1.7rem, 8vw, 2.5rem);
+  }
+
+  .calendar-events {
+    gap: 0.6rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .calendar-event {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0.45rem 0.6rem;
+    padding: 0.6rem;
+  }
+
+  .calendar-date {
+    min-height: 2.8rem;
+    padding: 0.2rem;
+    font-size: 0.86rem;
+  }
+
+  .calendar-photo {
+    min-height: 6rem;
+    border-width: 0.2rem;
+  }
+
+  .calendar-event h2 {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+
+  .calendar-event-details {
+    gap: 0.3rem;
+    font-size: 0.9rem;
+  }
+
+  .calendar-event {
+    grid-template-areas:
+      "date title"
+      "photo time"
+      "photo time"
+      "info info";
+  }
+
+  .calendar-event-time {
+    align-self: center;
+  }
+
+  .calendar-location {
+    font-size: 0.72rem;
+  }
+
+  .calendar-event-details p {
+    gap: 0.2rem;
+  }
+
+  .calendar-charity-link {
+    font-size: 0.84rem;
+  }
+
+  .event-icon {
+    font-size: 0.9rem;
+  }
+
+  .calendar-footer {
+    min-height: 1.8rem;
+    gap: 0.35rem;
+    padding: 0.35rem 0.35rem;
+    font-size: 0.52rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -683,5 +1681,218 @@ a {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--paper);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 2px solid var(--yellow);
+  background: linear-gradient(110deg, #101010, #1d1d1d);
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.22);
+}
+
+.brand-mark {
+  width: 4rem;
+  border: 1px solid rgba(248, 247, 242, 0.28);
+}
+
+.wordmark {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: 0.16em;
+}
+
+.primary-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: color 160ms ease;
+}
+
+.primary-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.15rem;
+  left: 0;
+  height: 2px;
+  background: var(--yellow);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 160ms ease;
+}
+
+.primary-nav a:hover::after,
+.primary-nav a:focus-visible::after,
+.primary-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.intro {
+  min-height: clamp(30rem, 55vw, 43rem);
+  background-position: center 58%;
+}
+
+.intro-copy {
+  position: relative;
+  border-left: 4px solid var(--yellow);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.36), transparent);
+}
+
+.intro-copy h1 {
+  letter-spacing: -0.035em;
+}
+
+.button,
+.merch-order-link,
+.registration-submit {
+  border-radius: 2px;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible,
+.merch-order-link:hover,
+.merch-order-link:focus-visible {
+  transform: translateY(-2px);
+}
+
+.event-photo {
+  border: 0;
+  box-shadow: 0 0.5rem 1.3rem rgba(16, 16, 16, 0.18);
+}
+
+.meet-promo {
+  border-top: 3px solid var(--yellow);
+  border-bottom: 3px solid var(--yellow);
+}
+
+.meet-lower {
+  border-left: 4px solid var(--red);
+  backdrop-filter: blur(4px);
+}
+
+.charity-result,
+.charity-history-result {
+  border-left: 4px solid var(--red);
+}
+
+.site-footer,
+.calendar-footer {
+  border-top: 1px solid rgba(248, 247, 242, 0.16);
+}
+
+.contact-hero {
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.3)),
+    url("img/NSX.jpg");
+  background-position: center 48%;
+  background-size: cover;
+}
+
+.contact-card,
+.merch-product,
+.charity-upcoming,
+.charity-history,
+.calendar-event {
+  border-radius: 3px;
+  box-shadow: 0 0.45rem 1.2rem rgba(0, 0, 0, 0.12);
+}
+
+.contact-card {
+  border-top-width: 3px;
+}
+
+.gallery-card {
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.28);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.gallery-card:hover {
+  box-shadow: 0 0.8rem 1.5rem rgba(0, 0, 0, 0.34);
+  transform: translateY(-3px);
+}
+
+.gallery-filter {
+  border-radius: 2px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.calendar-event {
+  border-left-width: 3px;
+}
+
+.charity-page-content {
+  padding-top: clamp(1rem, 3vw, 2rem);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.registration-section {
+  border-left: 3px solid var(--yellow);
+  border-radius: 3px;
+}
+
+@media (max-width: 850px) {
+  .brand-mark {
+    width: 3.6rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .brand-mark {
+    width: 3.3rem;
+  }
+
+  .site-header {
+    box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.24);
+  }
+
+  .primary-nav a::after {
+    display: none;
+  }
+
+  .intro {
+    min-height: 0;
+    background-position: 58% center;
+  }
+
+  .intro-copy {
+    border-left: 0;
+    border-top: 3px solid var(--yellow);
+    background: rgba(0, 0, 0, 0.26);
+  }
+
+  .gallery-grid {
+    gap: 0.65rem;
+    padding: 1rem;
+  }
+
+  .calendar-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 1rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card:hover,
+  .button:hover,
+  .button:focus-visible,
+  .merch-order-link:hover,
+  .merch-order-link:focus-visible {
+    transform: none;
   }
 }

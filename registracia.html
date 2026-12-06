@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Zaregistrujte sa na zraz Petrolheadi Východ a predstavte nám svoje auto.">
+  <link rel="icon" type="image/png" href="img/Logo.png">
+  <title>Registrácia na zraz | Petrolheadi</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="registration-page-body">
+  <header class="site-header">
+    <a class="brand-mark" href="index.html#domov" aria-label="Petrolheadi – domov">
+      <img src="img/Logo.png" alt="Logo komunity Petrolheadi Východ">
+    </a>
+    <a class="wordmark" href="index.html#domov">PETROLHEADI</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Hlavná navigácia">
+      <a href="o-nas.html">O nás</a>
+      <a href="akcie.html#akcie">Kalendár akcií</a>
+      <a href="#registracia" aria-current="page">Registrácia</a>
+      <a href="charita.html">Charita</a>
+      <a href="merch.html">Merch</a>
+      <a href="galeria.html">Galéria</a>
+      <a href="kontakty.html">Kontakty</a>
+    </nav>
+  </header>
+
+  <main class="registration-main" id="registracia">
+    <section class="registration-hero" aria-labelledby="registration-title">
+      <div class="registration-hero-copy">
+        <p class="eyebrow">PETROLHEADI VÝCHOD</p>
+        <h1 id="registration-title">Registrácia na zraz</h1>
+      </div>
+    </section>
+
+    <form class="registration-form" id="registration-form" action="mailto:petrolheadivychod@gmail.com" method="post" enctype="text/plain" novalidate>
+      <fieldset class="registration-section">
+        <legend><span>1</span> Osobné údaje</legend>
+        <div class="registration-fields">
+          <label class="registration-field">
+            <span class="registration-label">Meno <span class="registration-required" aria-hidden="true">*</span></span>
+            <input name="meno" autocomplete="given-name" required>
+          </label>
+          <label class="registration-field">
+            <span class="registration-label">Priezvisko <span class="registration-required" aria-hidden="true">*</span></span>
+            <input name="priezvisko" autocomplete="family-name" required>
+          </label>
+          <label class="registration-field">
+            <span class="registration-label">E-mail <span class="registration-required" aria-hidden="true">*</span></span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="registration-field">
+            <span class="registration-label">Telefónne číslo <span class="registration-required" aria-hidden="true">*</span></span>
+            <input type="tel" name="telefon" autocomplete="tel" inputmode="numeric" value="+421" pattern="\+421[0-9]{9}" maxlength="13" required>
+          </label>
+          <label class="registration-field registration-field-wide">
+            <span class="registration-label">Mesto a dátum zrazu <span class="registration-required" aria-hidden="true">*</span></span>
+            <select name="zraz" required>
+              <option value="">Vyberte zraz</option>
+              <option>28. 12. 2026 – CAR MEET, Domaša Dobrá</option>
+              <option>15. 5. 2027 – CAR MEET, Vranov nad Topľou</option>
+              <option>31. 5. 2027 – Jazda okolo Domaše</option>
+              <option>21. 6. 2027 – CAR MEET, Vranov nad Topľou – Čemerné</option>
+              <option>18. 7. 2027 – CAR MEET, Domaša Kelča</option>
+              <option>11. 8. 2027 – CAR MEET, Vranov nad Topľou</option>
+              <option>14. 9. 2027 – CAR MEET, Košice</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="registration-section">
+        <legend><span>2</span> Informácie o vozidle</legend>
+        <label class="registration-field" for="vehicle">
+          Značka, model a ďalšie informácie <span class="registration-required" aria-hidden="true">*</span>
+          <textarea id="vehicle" name="vozidlo" rows="4" placeholder="Napríklad: Škoda Favorit, rok výroby 1992..." required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset class="registration-section">
+        <legend><span>3</span> Fotografie auta</legend>
+        <p class="registration-photo-note" id="photo-help">Nahrajte aspoň jednu fotografiu auta vo formáte JPG alebo PNG (max. 5 MB na fotografiu). Ďalšie fotografie sú nepovinné; po otvorení e-mailu ich bude potrebné priložiť k správe.</p>
+        <div class="registration-photos">
+          <label class="photo-upload">
+            <span class="photo-upload-label">Fotografia 1 <span class="registration-required" aria-hidden="true">*</span></span>
+            <input type="file" name="fotografia-1" accept="image/jpeg,image/png" aria-describedby="photo-help" required>
+          </label>
+          <label class="photo-upload">
+            <span class="photo-upload-label">Fotografia 2</span>
+            <input type="file" name="fotografia-2" accept="image/jpeg,image/png" aria-describedby="photo-help">
+          </label>
+          <label class="photo-upload">
+            <span class="photo-upload-label">Fotografia 3</span>
+            <input type="file" name="fotografia-3" accept="image/jpeg,image/png" aria-describedby="photo-help">
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="registration-submit-note">Po stlačení tlačidla sa otvorí e-mailová správa s vyplnenými údajmi. Skontrolujte ju, priložte fotografie a odošlite. Až potom bude registrácia čakať na schválenie. Ak sa e-mail neotvorí, pošlite registráciu na <a href="mailto:petrolheadivychod@gmail.com">petrolheadivychod@gmail.com</a>.</p>
+      <button class="registration-submit" type="submit">Odoslať registráciu <span aria-hidden="true">➜</span></button>
+      <p class="registration-status" id="registration-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <dialog class="registration-dialog" id="registration-dialog" aria-labelledby="registration-dialog-title" aria-describedby="registration-dialog-message">
+      <div class="registration-dialog-content">
+        <p class="eyebrow registration-dialog-eyebrow">REGISTRÁCIA</p>
+        <h2 id="registration-dialog-title">Registrácia je pripravená</h2>
+        <p id="registration-dialog-message">Skontrolujte otvorenú e-mailovú správu, priložte fotografie a odošlite ju. Po odoslaní bude vaša registrácia čakať na schválenie.</p>
+        <form method="dialog">
+          <button class="registration-submit" id="registration-dialog-close" type="submit">Rozumiem</button>
+        </form>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="calendar-footer">
+    <a href="https://www.instagram.com/petrolheadi_vychod/" target="_blank" rel="noreferrer">IG: @petrolheadi_vychod</a>
+    <a href="mailto:petrolheadivychod@gmail.com">Email: petrolheadivychod@gmail.com</a>
+    <a href="tel:+421950464618">Tel. č.: 0950 464 618</a>
+  </footer>
+</body>
+</html>
